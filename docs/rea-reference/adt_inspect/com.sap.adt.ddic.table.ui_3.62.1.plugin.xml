@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <extension
+         point="com.sap.adt.tools.core.ui.objectTypes">
+      <objectTypeInfoUI
+            copyWizard="com.sap.adt.ddic.table.ui.internal.wizards.NewTableWizard"
+            deleteWizard="com.sap.adt.ddic.table.ui.internal.wizards.DeleteTableWizard"
+            icon="icons/obj/database_table.svg"
+            newWizardId="com.sap.wbobj.dictionary.tabldt.ui.wizard"
+            objectTypeInfo="com.sap.adt.ddic.dbtable">
+      </objectTypeInfoUI>
+   </extension>
+   
+      <extension
+         point="org.eclipse.ui.newWizards">
+      <category
+            id="com.sap.wbobj.dictionary.wizardCategory"
+            name="%DictionaryName_xfld"
+            parentCategory="com.sap.adt.ui.abap">
+      </category>
+   </extension>
+   
+   <extension
+         point="org.eclipse.ui.newWizards">
+      <wizard
+            canFinishEarly="false"
+            category="com.sap.adt.ui.abap/com.sap.wbobj.dictionary.wizardCategory"
+            class="com.sap.adt.ddic.table.ui.internal.wizards.NewTableWizard"
+            finalPerspective="com.sap.adt.ui.AbapPerspective"
+            hasPages="true"
+            icon="icons/etool/new_database_table.svg"
+            id="com.sap.wbobj.dictionary.tabldt.ui.wizard"
+            name="%GeneralObjtypeName_xfld"
+            project="false">
+      </wizard>
+   </extension>
+
+
+   <extension
+         point="org.eclipse.ui.contexts">
+      <context
+            id="com.sap.wbobj.dictionary.tabldt.ui.contexts.EditorContext"
+            name="%context.name">
+      </context>
+   </extension>
+   
+   <extension point="org.eclipse.ui.editors">
+      <editor
+            class="com.sap.adt.ddic.table.ui.internal.editors.DdicTableSourceEditor"
+            contributorClass="com.sap.adt.tools.abapsource.ui.sources.editors.AdtSourceEditorActionBarContributor"
+            extensions="astabldt,aptabldt"
+            icon="icons/obj/database_table.svg"
+            id="com.sap.wbobj.dictionary.tabldt.ui.editors.DdicTableEditor"
+            matchingStrategy="com.sap.adt.blues.core.ui.editor.BlueSourceEditorMatchingStrategy"
+            name="%editor.name">
+      </editor>
+   </extension>
+   
+   <extension
+         point="com.sap.adt.tools.abapsource.ui.processAfterSourcePageLoaded">
+      <class
+            name="com.sap.adt.ddic.table.ui.internal.annotations.DdicTableAnnotationProcessor">
+      </class>
+      <class
+            name="com.sap.adt.ddic.table.ui.internal.check.TableStatusCheckProcessor">
+      </class>      
+   </extension>
+
+      
+   <extension
+         point="com.sap.adt.util.ui.statusHandlers">
+      <statusHandler
+            class="com.sap.adt.ddic.table.ui.internal.status.NonEditableTableStatusHandler">
+      </statusHandler>
+   </extension>
+   
+    <extension
+          id="com.sap.adt.ddic.table.ui.DdicTableMergeViewer"
+          name="%compare.viewer.extension.name_xmit"
+          point="org.eclipse.compare.contentMergeViewers">
+       <viewer
+             class="com.sap.adt.ddic.table.ui.internal.compare.DdicTableCompareViewerCreator"
+             extensions="ASTABLDT"
+             id="com.sap.adt.ddic.table.ui.ViewerCreator"
+             label="%compare.viewer.name_xmsg">
+       </viewer>
+    </extension>
+    
+	<extension point="org.eclipse.debug.ui.launchShortcuts">
+		<shortcut class="com.sap.adt.ddic.table.ui.internal.check.TableStatusCheckLaunchShortcut" 
+		    helpContextId="com.sap.adt.abapdev.guide.doc.user.abapunit_run_as_action_context" 
+		    icon="icons/etool/new_database_table.svg"
+			id="com.sap.adt.ddic.dbtable.healthcheck.launchShortcut" 
+			label="%statuscheck.label" 
+			modes="run">
+			<contextualLaunch>
+				<enablement>
+					<and>
+						<iterate ifEmpty="false">
+							<or>
+								<and>
+									<adapt type="com.sap.adt.tools.core.IAdtObjectReference" />
+									<test property="com.sap.adt.tools.core.objectTypes.hasType" value="com.sap.adt.ddic.dbtable" />
+								</and>
+								<with variable="activePart">
+									<instanceof value="com.sap.adt.ddic.table.ui.internal.editors.DdicTableSourceEditor" />
+								</with>
+							</or>
+						</iterate>
+					</and>
+				</enablement>
+				<contextLabel label="%statuscheck.label" mode="run"/>
+			</contextualLaunch>
+			<configurationType id="com.sap.adt.tools.abap.unit.launchConfigurationType"/>
+		</shortcut>
+	</extension>
+	
+	<!-- com.sap.adt.ddic.table.ui.ddicTableStatusCheckProblem -->
+	<extension
+	      id="ddicTableStatusCheckProblem"
+	      name="%extension.name"
+	      point="org.eclipse.core.resources.markers">
+	   <super type="com.sap.adt.ddic.ui.ddicCheckProblem"/>
+	</extension>
+
+	<extension point="org.eclipse.ui.ide.markerHelp"> 
+	   <markerHelp
+          helpContextProvider="com.sap.adt.tools.core.ui.marker.MarkerHelpContextProvider"
+          markerType="com.sap.adt.ddic.table.ui.ddicTableStatusCheckProblem"> 
+	   </markerHelp> 
+	</extension>
+   
+   <extension
+         point="com.sap.adt.tools.core.adtMarkerReporters">
+      <ReporterMarkerAssignment
+            checkReporter="tableStatusCheck"
+            category=""
+            resourceMarker="com.sap.adt.ddic.table.ui.ddicTableStatusCheckProblem">
+      </ReporterMarkerAssignment>
+   </extension>
+      
+</plugin>
+

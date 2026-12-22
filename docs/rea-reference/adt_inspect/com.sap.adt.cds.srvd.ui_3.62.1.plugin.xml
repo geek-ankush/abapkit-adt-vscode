@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+    <extension
+         point="com.sap.adt.tools.core.ui.objectTypes">
+      <objectTypeInfoUI
+            copyWizard="com.sap.adt.cds.srvd.ui.internal.wizards.CopySrvdSourceWizard"
+            icon="icons/obj/srvd_obj.svg"
+            newWizardId="com.sap.adt.cds.srvd.ui.NewSrvdSourceWizard"
+            objectTypeInfo="com.sap.adt.cds.srvd.objectTypeInfo">
+      </objectTypeInfoUI>
+    </extension>
+
+    <extension
+         point="org.eclipse.ui.newWizards">
+      <wizard
+            canFinishEarly="false"
+            category="com.sap.adt.ui.abap/com.sap.adt.ui.cds.rap.services"
+            class="com.sap.adt.cds.srvd.ui.internal.wizards.NewSrvdSourceWizard"
+            finalPerspective="com.sap.adt.ui.AbapPerspective"
+            hasPages="true"
+            icon="icons/etool/newsrvd_wiz.svg"
+            id="com.sap.adt.cds.srvd.ui.NewSrvdSourceWizard"
+            name="%wizard.name_xmsg"
+            project="false">
+         <description>
+            %wizard.description_xmsg
+         </description>
+          <keywordReference
+               id="com.sap.adt.cds.ddl.keywords">
+         </keywordReference>
+      </wizard>
+    </extension>
+  
+    <extension point="org.eclipse.ui.editors">
+       <editor
+             class="com.sap.adt.cds.srvd.ui.internal.editors.SrvdSourceEditor"
+             contributorClass="com.sap.adt.tools.abapsource.ui.sources.editors.AdtSourceEditorActionBarContributor"
+             default="true"
+             extensions="apsrvds,assrvds"
+             icon="icons/obj/srvd_obj.svg"
+             id="com.sap.adt.cds.srvd.ui.editors.SrvdSourceEditor"
+             matchingStrategy="com.sap.adt.cds.srvd.ui.internal.editors.SrvdSourceEditorMatchingStrategy"
+             name="%editor.name_xmsg">
+       </editor>
+    </extension>
+    
+    <extension
+          point="org.eclipse.ui.editors.templates">
+          
+      <contextTypeRegistry
+            id="com.sap.adt.cds.srvd.ui.template.context.type.registry">
+      </contextTypeRegistry>
+              
+      <contextType
+            name="%template.context.type.srvd.service.definition_xgrp"
+            class="com.sap.adt.cds.srvd.internal.templates.SrvdTemplateContextType"
+            id="com.sap.adt.cds.srvd.ui.template.context.type.srvd.service.definition"
+            registryId="com.sap.adt.cds.srvd.ui.template.context.type.registry">
+      </contextType>
+       
+      <contextType
+            name="%template.context.type.srvd.service.definition.creation_xgrp"
+            class="com.sap.adt.cds.srvd.internal.templates.SrvdTemplateContextType"
+            id="com.sap.adt.cds.srvd.ui.template.context.type.srvd.service.definition.creation"
+            registryId="com.sap.adt.cds.srvd.ui.template.context.type.registry">
+      </contextType>
+
+      <contextType
+            name="%template.context.type.srvd.service.extend_xgrp"
+            class="com.sap.adt.cds.srvd.internal.templates.SrvdTemplateContextType"
+            id="com.sap.adt.cds.srvd.ui.template.context.type.srvd.service.extend"
+            registryId="com.sap.adt.cds.srvd.ui.template.context.type.registry">
+      </contextType>
+       
+      <contextType
+            name="%template.context.type.srvd.service.extend.creation_xgrp"
+            class="com.sap.adt.cds.srvd.internal.templates.SrvdTemplateContextType"
+            id="com.sap.adt.cds.srvd.ui.template.context.type.srvd.service.extend.creation"
+            registryId="com.sap.adt.cds.srvd.ui.template.context.type.registry">
+      </contextType>
+
+      <include
+      		file="templates/templates.xml"
+      		translations="$nl$/templates/templates.properties">
+      </include>
+       
+    </extension>
+    
+    <extension
+          point="org.eclipse.ui.preferencePages">
+       <page
+             category="com.sap.adt.tools.abapsource.ui.preferencePages.sourceEditors"
+             class="com.sap.adt.cds.srvd.ui.internal.templates.SrvdTemplatePreferencePage"
+             id="com.sap.adt.cds.srvd.ui.template.preference.page"
+             name="%template.preference.page.srvd_xgrp">
+       </page>
+    </extension>
+    <extension
+          point="org.eclipse.core.filebuffers.documentSetup">
+       <participant
+             class="com.sap.adt.tools.abapsource.ui.sources.editors.AdtSourceDocumentSetupParticipant"
+             extensions="assrvds">
+       </participant>
+    </extension>
+
+   	<extension
+          point="org.eclipse.compare.streamMergers">
+       <streamMerger
+             class="com.sap.adt.cds.srvd.ui.internal.compare.SrvdViewerCreator"
+             extensions="ASSRVDS"
+             id="com.sap.adt.cds.srvd.ui.SrvdStreamMerger">
+       </streamMerger>
+    </extension>
+    <extension
+          point="org.eclipse.compare.contentMergeViewers">
+       <viewer
+             class="com.sap.adt.cds.srvd.ui.internal.compare.SrvdViewerCreator"
+             extensions="ASSRVDS"
+             id="com.sap.adt.cds.srvd.ui.SrvdContentMergeViewer"
+             label="%content.merge.viewer.name_xmit">
+       </viewer>
+    </extension>
+    <extension
+          point="org.eclipse.compare.contentViewers">
+       <viewer
+             class="com.sap.adt.cds.srvd.ui.internal.compare.SrvdViewerCreator"
+             extensions="ASSRVDS"
+             id="com.sap.adt.cds.srvd.ui.compare.SrvdContentViewer">
+       </viewer>
+    </extension>   
+
+    <extension
+         point="com.sap.adt.docu.ui.languageHelpContentProvider">
+      <contentProvider
+            class="com.sap.adt.cds.srvd.ui.internal.docu.SrvdHelpContentProvider">
+      </contentProvider>
+    </extension>
+
+   <extension
+         point="com.sap.adt.tools.abapsource.ui.checkScheduler">
+      <checkScheduler
+            extensions="apsrvds"
+            scheduler="com.sap.adt.cds.srvd.ui.internal.editors.SrvdMasterLanuguageCheckScheduler">
+      </checkScheduler>
+   </extension>
+
+   <extension
+         point="org.eclipse.ui.views.properties.tabbed.propertyTabs">
+      <propertyTabs
+            contributorId="com.sap.adt.abapsource.ui.editors.contributorId">
+         <propertyTab
+               afterTab="general.tab"
+               category="General"
+               id="specific.editor.tab"
+               label="%propertySpecificTab.label_xgrp">
+         </propertyTab>
+      </propertyTabs>
+   </extension>
+   <extension
+         point="org.eclipse.ui.views.properties.tabbed.propertyTabs">
+      <propertyTabs
+            contributorId="org.eclipse.ui.navigator.ProjectExplorer">
+         <propertyTab
+               afterTab="general.tab"
+               category="general"
+               id="specific.projectexplorer.tab"
+               label="%propertySpecificTab.label_xgrp">
+         </propertyTab>
+      </propertyTabs>
+   </extension>
+   <extension
+         point="org.eclipse.ui.views.properties.tabbed.propertySections">
+      <propertySections
+            contributorId="com.sap.adt.abapsource.ui.editors.contributorId">
+         <propertySection
+               class="com.sap.adt.cds.srvd.ui.internal.properties.SrvdSpecificPropertiesSection"
+               filter="com.sap.adt.cds.srvd.ui.internal.properties.SrvdSpecificPropertiesFilter"
+               id="specific.editor.section"
+               tab="specific.editor.tab">
+         </propertySection>
+      </propertySections>
+   </extension>
+   <extension
+         point="org.eclipse.ui.views.properties.tabbed.propertySections">
+      <propertySections
+            contributorId="org.eclipse.ui.navigator.ProjectExplorer">
+         <propertySection
+               class="com.sap.adt.cds.srvd.ui.internal.properties.SrvdSpecificPEPropertiesSection"
+               filter="com.sap.adt.cds.srvd.ui.internal.properties.SrvdSpecificPEPropertiesFilter"
+               id="specific.projectexplorer.section"
+               tab="specific.projectexplorer.tab">
+         </propertySection>
+      </propertySections>
+   </extension>
+   <extension
+         point="com.sap.adt.tools.abapsource.elementinfoHtmlRenderer">
+      <elementinfoHtmlRenderer
+            class="com.sap.adt.cds.srvd.ui.internal.editors.elementinfo.renderer.SrvdElementInfoHtmlRenderer" type = "EXTENDED">
+      </elementinfoHtmlRenderer>
+   </extension>
+   <extension
+         point="com.sap.adt.tools.abapsource.ui.processAfterSourcePageLoaded">
+      <class
+            name="com.sap.adt.cds.srvd.ui.internal.editors.SrvdSourcePageAnnotationProcessor">
+      </class>
+   </extension>
+   <extension
+         id="com.sap.adt.cds.srvd.ui.fragment"
+         point="org.eclipse.e4.workbench.model">
+      <fragment
+            apply="always"
+            uri="fragment.e4xmi">
+      </fragment>
+   </extension>
+</plugin>

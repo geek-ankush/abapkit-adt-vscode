@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <extension
+         point="com.sap.adt.tools.core.ui.objectTypes">
+      <objectTypeInfoUI
+            icon="icons/obj/package_obj.png"
+            newWizardId="com.sap.adt.packages.ui.wizards.v1.NewPackageWizard"
+            objectTypeInfo="com.sap.adt.packages">
+      </objectTypeInfoUI>
+      <objectTypeInfoUI
+            icon="icons/obj/package_interface_obj.png"
+            newWizardId="com.sap.adt.packages.ui.wizards.NewPackageInterfaceWizard"
+            objectTypeInfo="com.sap.adt.package.interfaces">
+      </objectTypeInfoUI>
+   </extension>
+
+   <extension
+         point="org.eclipse.ui.menus">
+        <menuContribution
+            allPopups="false"
+            locationURI="popup:org.eclipse.ui.views.ProblemView?before=org.eclipse.ui.file.properties">
+         <command
+               commandId="com.sap.adt.packages.ui.commands.explainPackageErrors"
+               helpContextId="com.sap.adt.abapdev.guide.doc.user.abap_package_error_analysis_action_context"
+               icon="icons/etool/check_package.png"
+               label="%command.label_xmit"
+               style="push">
+            <visibleWhen
+                  checkEnabled="false">
+               <and>
+                  <count
+                        value="1">
+                  </count>
+                  <with
+                        variable="selection">
+                     <instanceof
+                           value="org.eclipse.jface.viewers.TreeSelection">
+                     </instanceof>
+                     <test
+                           forcePluginActivation="true"
+                           property="com.sap.adt.hasPackageExplain">
+                     </test>
+                  </with>
+               </and>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <editor
+            class="com.sap.adt.packages.ui.internal.editors.v1.PackageEditor"
+            contributorClass="com.sap.adt.tools.core.ui.editors.AdtFormEditorActionBarContributor"
+            extensions="devck"
+            icon="icons/obj/package_obj.png"
+            id="com.sap.adt.packages.ui.editors.PackageEditorV1"
+            name="%editor.name.package_xgrp">
+      </editor>
+      <editor
+            class="com.sap.adt.packages.ui.internal.editors.v2.PackageEditor"
+            contributorClass="com.sap.adt.tools.core.ui.editors.AdtFormEditorActionBarContributor"
+            extensions="abappackage"
+            icon="icons/obj/package_obj.png"
+            id="com.sap.adt.packages.ui.editors.PackageEditorV2"
+            name="%editor.name.package_xgrp">
+      </editor>
+      <editor
+            class="com.sap.adt.packages.ui.internal.editors.interfaces.PackageInterfaceEditor"
+            contributorClass="com.sap.adt.tools.core.ui.editors.AdtFormEditorActionBarContributor"
+            extensions="pinfki"
+            icon="icons/obj/package_interface_obj.png"
+            id="com.sap.adt.packages.ui.editors.PackageInterfaceEditor"
+            name="%editor.name">
+      </editor>
+   </extension>
+   
+   <extension
+         point="org.eclipse.ui.commands">
+      <command
+            helpContextId="com.sap.adt.abapdev.guide.doc.user.abap_package_error_analysis_action_context"
+            id="com.sap.adt.packages.ui.commands.explainPackageErrors"
+            name="%command.name_xmit">
+      </command>
+   </extension>
+   <extension
+         point="org.eclipse.ui.handlers">
+      <handler
+            class="com.sap.adt.packages.ui.internal.actions.ExplainPackageErrorHandler"
+            commandId="com.sap.adt.packages.ui.commands.explainPackageErrors"
+            helpContextId="com.sap.adt.abapdev.guide.doc.user.abap_package_error_analysis_action_context">
+      </handler>
+   </extension>
+   <extension
+         point="org.eclipse.core.expressions.propertyTesters">
+      <propertyTester
+            class="com.sap.adt.packages.ui.internal.actions.PackageCheckPropertyTester"
+            id="com.sap.adt.packages.enablePackageCheckJobRun"
+            namespace="com.sap.adt.packages.enablePackageCheckJobRun"
+            properties="isSupported"
+            type="java.util.List">
+      </propertyTester>
+      <propertyTester
+            class="com.sap.adt.packages.ui.internal.actions.PackageExplainPropertyTester"
+            id="com.sap.adt.PackageExplainPropertyTester"
+            namespace="com.sap.adt"
+            properties="hasPackageExplain"
+            type="org.eclipse.jface.viewers.TreeSelection">
+      </propertyTester>
+   </extension>
+   
+   <extension point="org.eclipse.ui.newWizards">
+      <wizard
+            canFinishEarly="false"
+            category="com.sap.adt.ui.abap/com.sap.adt.Package"
+            class="com.sap.adt.packages.ui.internal.wizards.v1.NewPackageWizard"
+            finalPerspective="com.sap.adt.ui.AbapPerspective"
+            hasPages="true"
+            icon="icons/etool/new_package.png"
+            id="com.sap.adt.packages.ui.wizards.v1.NewPackageWizard"
+            name="%wizard.name">
+         <description>
+            %wizard.description
+         </description>
+      </wizard>
+      <wizard
+            canFinishEarly="false"
+            category="com.sap.adt.ui.abap"
+            class="com.sap.adt.packages.ui.internal.wizards.interfaces.NewPackageInterfaceWizard"
+            finalPerspective="com.sap.adt.ui.AbapPerspective"
+            hasPages="true"
+            icon="icons/etool/newpackage_interface.png"
+            id="com.sap.adt.packages.ui.wizards.NewPackageInterfaceWizard"
+            name="%wizard.name.0">
+         <description>
+            %wizard.description.0
+         </description>
+      </wizard>
+      <category
+            id="com.sap.adt.Package"
+            name="%wizard.name"
+            parentCategory="com.sap.adt.ui.abap">
+      </category>
+   </extension>
+   <extension point="org.eclipse.ui.navigator.navigatorContent">
+      <commonWizard
+            menuGroupId="com.sap.adt.abapsource.ui.newWizards"
+            type="new"
+            wizardId="com.sap.adt.packages.ui.wizards.v1.NewPackageWizard">
+         <enablement>
+            <or>
+               <adapt
+                     type="org.eclipse.core.resources.IProject">
+                  <test
+                        property="org.eclipse.core.resources.projectNature"
+                        value="com.sap.adt.abapnature">
+                  </test>
+               </adapt>
+            </or>
+         </enablement>
+      </commonWizard>
+   </extension>
+
+   <extension id="abapPackageCheckProblem" name="%extension.name" point="org.eclipse.core.resources.markers">
+      <super type="com.sap.adt.tools.core.abapSyntaxCheckProblem"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.ide.markerHelp"> 
+	  <markerHelp
+         helpContextProvider="com.sap.adt.tools.core.ui.marker.MarkerHelpContextProvider"
+         markerType="com.sap.adt.packages.ui.abapPackageCheckProblem"> 
+	  </markerHelp> 
+   </extension>
+	   
+   <extension
+         point="com.sap.adt.tools.core.adtMarkerReporters">
+      <ReporterMarkerAssignment
+            checkReporter="abapPackageCheck"
+            category=""
+            resourceMarker="com.sap.adt.packages.ui.abapPackageCheckProblem">
+      </ReporterMarkerAssignment>
+      <ReporterMarkerAssignment
+            checkReporter="abapPackageCheckForPackage"
+            category=""
+            resourceMarker="com.sap.adt.packages.ui.abapPackageCheckProblem">
+      </ReporterMarkerAssignment>
+      <ReporterMarkerAssignment
+            checkReporter="abapPackageCheckForPackageWithSubpackages"
+            category=""
+            resourceMarker="com.sap.adt.packages.ui.abapPackageCheckProblem">
+      </ReporterMarkerAssignment>
+   </extension>
+
+   
+   <extension point="org.eclipse.debug.ui.launchShortcuts">
+	   <shortcut
+	         class="com.sap.adt.packages.ui.internal.actions.PackageCheckLaunchShortcut"
+	         icon="icons/etool/check_package.png"
+	         id="com.sap.adt.packages.check.launchShortcut"
+	         label="%shortcut.label"
+	         modes="run">
+	      <contextualLaunch>
+	         <enablement>
+	             <and>
+                 <test property="com.sap.adt.packages.enablePackageCheckJobRun.isSupported"/>
+	               <iterate ifEmpty="false">
+	                 <or>
+		                 <and>
+		                   <adapt type="com.sap.adt.tools.core.IAdtObjectReference" />
+		                 </and>
+			             <with variable="activePart">
+			                <instanceof value="com.sap.adt.tools.core.ui.editors.ICheckableAdtEditor"/>
+			             </with>
+               <instanceof
+                     value="com.sap.adt.tools.core.model.osl.IObjectSet">
+               </instanceof>
+               <adapt
+                     type="com.sap.adt.tools.core.model.osl.IObjectSet">
+               </adapt>
+		             </or>                                   
+	               </iterate>
+	             </and>
+	         </enablement>
+	         <contextLabel
+	               label="%contextLabel.label"
+	               mode="run">
+	         </contextLabel>
+	      </contextualLaunch>
+	      <configurationType
+	            id="com.sap.adt.tools.abap.unit.launchConfigurationType">
+	      </configurationType>
+	   </shortcut>
+   </extension>
+   
+   <extension point="org.eclipse.ui.commands">
+      <command
+            categoryId="org.eclipse.debug.ui.category.run"
+            id="com.sap.adt.packages.check.launchShortcut.run"
+            name="%command.name">
+      </command>
+   </extension>
+   
+   <extension point="org.eclipse.ui.bindings">
+      <key
+            commandId="com.sap.adt.packages.check.launchShortcut.run"
+            contextId="com.sap.adt.tools.core.ui.abap"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+M3+F5">
+      </key>
+   </extension> 
+
+	<extension point="org.eclipse.ui.activities">
+	   <activity
+	         description="%activity.description"
+	         id="com.sap.adt.packages.interfaces"
+	         name="%activity.name">
+	      <enabledWhen>
+	         <and>
+	            <test
+	                  forcePluginActivation="true"
+	                  property="com.sap.adt.packages.interfaces.isSupported">
+	            </test>
+	         </and>
+	      </enabledWhen>
+	   </activity>
+	   <activityPatternBinding
+	         activityId="com.sap.adt.packages.interfaces"
+	         isEqualityPattern="false"
+	         pattern=".*/com\.sap\.adt\.packages\.ui\.wizards\.NewPackageInterfaceWizard">
+	   </activityPatternBinding>
+	</extension>
+	
+	<extension point="org.eclipse.core.expressions.propertyTesters">
+	   <propertyTester
+	         class="com.sap.adt.packages.ui.internal.wizards.interfaces.PackageInterfacesPropertyTester"
+	         id="com.sap.adt.packages.interfaces.isSupported"
+	         namespace="com.sap.adt.packages.interfaces"
+	         properties="isSupported"
+	         type="java.lang.Object">
+	   </propertyTester>
+	</extension>  
+	   
+</plugin>

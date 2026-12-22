@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+  <extension
+         point="org.eclipse.ui.editors">
+      <editor
+            class="com.sap.adt.cds.dcl.ui.internal.editors.DclSourceEditor"
+            contributorClass="com.sap.adt.tools.abapsource.ui.sources.editors.AdtSourceEditorActionBarContributor"
+            default="true"
+            extensions="apdcls,asdcls"
+            id="com.sap.adt.cds.dcl.ui.editors.DclSourceEditorInherited"
+            matchingStrategy="com.sap.adt.cds.dcl.ui.internal.editors.DclSourceEditorMatchingStrategy"
+            icon="icons/obj/dcl_obj.svg"
+            name="%editors.DclSourceEditor.name_xtxt">
+      </editor>
+   </extension>
+   
+   <extension
+         point="com.sap.adt.tools.core.ui.objectTypes">
+      <objectTypeInfoUI
+            newWizardId="com.sap.adt.cds.dcl.ui.newWizards.NewDclWizard"
+            copyWizard="com.sap.adt.cds.dcl.ui.internal.wizards.newdcl.CopyDclSourceWizard"
+            objectTypeInfo="com.sap.adt.cds.dcl.objectTypeInfo"
+            icon="icons/obj/dcl_obj.svg">
+      </objectTypeInfoUI>
+   </extension>
+   
+   <extension
+         point="org.eclipse.ui.newWizards">
+      <wizard
+            canFinishEarly="false"
+            category="com.sap.adt.ui.abap/com.sap.adt.ui.cds"
+            class="com.sap.adt.cds.dcl.ui.internal.wizards.newdcl.NewDclSourceWizard"
+            finalPerspective="com.sap.adt.ui.AbapPerspective"
+            hasPages="true"
+            icon="icons/etool/newdcl_obj.svg"
+            id="com.sap.adt.cds.dcl.ui.newWizards.NewDclWizard"
+            name="%newWizards.NewDclWizard.name_xgrp"
+            project="false">
+         <description>
+            %newWizards.NewDclWizard.description_xgrp
+         </description>
+         <keywordReference
+               id="com.sap.adt.cds.dcl.keywords">
+         </keywordReference>
+      </wizard>
+   </extension>   
+ 
+	<extension
+          point="org.eclipse.compare.streamMergers">
+       <streamMerger
+             class="com.sap.adt.cds.dcl.ui.internal.compare.DclViewerCreator"
+             extensions="ASDCLS"
+             id="com.sap.adt.cds.dcl.ui.dclStreamMerger">
+       </streamMerger>
+    </extension>
+    <extension
+          id="com.sap.adt.cds.dcl.ui.DclMergeViewer"
+          name="%extension.name_xmit"
+          point="org.eclipse.compare.contentMergeViewers">
+       <viewer
+             class="com.sap.adt.cds.dcl.ui.internal.compare.DclViewerCreator"
+             extensions="ASDCLS"
+             id="com.sap.adt.cds.dcl.ui.ViewerCreator"
+             label="%viewer.label_xmsg">
+       </viewer>
+    </extension>
+    <extension
+          point="org.eclipse.compare.contentViewers">
+       <viewer
+             class="com.sap.adt.cds.dcl.ui.internal.compare.DclViewerCreator"
+             extensions="ASDCLS"
+             id="com.sap.adt.cds.dcl.ui.compare.ContentViewer">
+       </viewer>
+    </extension>    
+       
+   <extension
+         point="org.eclipse.ui.preferencePages">
+      <page
+            category="com.sap.adt.cds.common.ui.preferencePages.CDS"
+            class="com.sap.adt.cds.dcl.ui.internal.templates.DclTemplatePreferencePage"
+            id="com.sap.adt.cds.dcl.ui.template.preference.page"
+            name="%template.preference.page.dcl_xgrp">
+         <keywordReference
+               id="com.sap.adt.cds.dcl.keywords">
+         </keywordReference>
+      </page>
+   </extension>
+    
+   <extension
+         point="org.eclipse.ui.editors.templates">
+         
+      <contextTypeRegistry
+            id="com.sap.adt.cds.dcl.ui.template.context.type.registry">
+      </contextTypeRegistry>
+      
+      <contextType
+            name="%template.context.type.dcl_xgrp"
+            class="com.sap.adt.cds.dcl.internal.templates.DclTemplateContextType"
+            id="com.sap.adt.cds.dcl.ui.template.context.type.dcl"
+            registryId="com.sap.adt.cds.dcl.ui.template.context.type.registry">
+      </contextType>
+ 
+      <contextType
+            name="%template.context.type.dcl.creation_xgrp"
+            class="com.sap.adt.cds.dcl.internal.templates.DclTemplateContextType"
+            id="com.sap.adt.cds.dcl.ui.template.context.type.dcl.creation"
+            registryId="com.sap.adt.cds.dcl.ui.template.context.type.registry">
+      </contextType>
+ 
+      <include
+      		file="templates/templates.xml"
+      		translations="$nl$/templates/templates.properties">
+      </include>
+      
+   </extension>
+   
+   <extension
+         point="com.sap.adt.docu.ui.languageHelpContentProvider">
+      <contentProvider
+            class="com.sap.adt.cds.dcl.ui.internal.docu.DclHelpContentProvider">
+      </contentProvider>
+   </extension>
+
+   <extension
+        point="org.eclipse.ui.keywords">
+     <keyword
+           id="com.sap.adt.cds.dcl.keywords"
+           label="%keywords.cds.dcl_xtxt">
+     </keyword>
+   </extension>
+  <extension
+         point="org.eclipse.core.filebuffers.documentSetup">
+      <participant
+            class="com.sap.adt.tools.abapsource.ui.sources.editors.AdtSourceDocumentSetupParticipant"
+            extensions="asdcls">
+      </participant>
+   </extension>
+  <extension
+        id="com.sap.adt.cds.dcl.ui.fragment"
+        point="org.eclipse.e4.workbench.model">
+     <fragment
+           apply="always"
+           uri="fragment.e4xmi">
+     </fragment>
+  </extension>           
+</plugin>
