@@ -1,0 +1,304 @@
+{
+  "name": "abapkit-adt-vscode",
+  "displayName": "ABAPKIT ADT",
+  "description": "Eclipse ADT-style ABAP Project Explorer, adt:// editors, right-click creation wizards, Transport Organizer, and ATC/Syntax checks for VS Code.",
+  "version": "3.3.0",
+  "publisher": "abapkit",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "icon": "icons/abapkit-logo.png",
+  "main": "./dist/src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "abapkit-abap",
+        "aliases": ["ABAP", "abap"],
+        "extensions": [".abap"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "abapkit-cds",
+        "aliases": ["CDS", "RAP", "ABAP CDS"],
+        "extensions": [".asddls", ".ddls", ".asbdef", ".bdef", ".asddlx", ".ddlx", ".asdcls", ".dcls", ".assrvd", ".srvd"],
+        "configuration": "./cds-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "abapkit-abap",
+        "scopeName": "source.abapkit.abap",
+        "path": "./syntaxes/abap.tmLanguage.json"
+      },
+      {
+        "language": "abapkit-cds",
+        "scopeName": "source.abapkit.abap",
+        "path": "./syntaxes/abap.tmLanguage.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "abapkit-adt-sidebar",
+          "title": "ABAPKIT ADT",
+          "icon": "icons/adt-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "abapkit-adt-sidebar": [
+        {
+          "id": "abapkitAdt.explorer",
+          "name": "Project Explorer"
+        },
+        {
+          "id": "abapkitAdt.transports",
+          "name": "Transport Organizer"
+        },
+        {
+          "id": "abapkitAdt.inactive",
+          "name": "Inactive Objects"
+        },
+        {
+          "id": "abapkitAdt.problems",
+          "name": "ABAP Problems & ATC"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "abapkitAdt.explorer",
+        "contents": "No ABAP projects added yet.\n\n[Create an ABAP Project](command:abapkitAdt.newAbapProject)\n[Create an ABAP Cloud Project](command:abapkitAdt.newAbapCloudProject)\n\nYou can add multiple SAP systems or multiple clients of the same system."
+      }
+    ],
+    "commands": [
+      { "command": "abapkitAdt.newAbapProject", "title": "New ABAP Project...", "icon": "$(add)" },
+      { "command": "abapkitAdt.newAbapCloudProject", "title": "New ABAP Cloud Project...", "icon": "$(cloud)" },
+      { "command": "abapkitAdt.logonProject", "title": "Log On", "icon": "$(plug)" },
+      { "command": "abapkitAdt.logoffProject", "title": "Log Off", "icon": "$(debug-disconnect)" },
+      { "command": "abapkitAdt.editProject", "title": "Edit Project Properties", "icon": "$(gear)" },
+      { "command": "abapkitAdt.removeProject", "title": "Remove Project", "icon": "$(trash)" },
+      { "command": "abapkitAdt.refresh", "title": "Refresh", "icon": "$(refresh)" },
+      { "command": "abapkitAdt.searchObject", "title": "Open ABAP Development Object", "icon": "$(search)" },
+      { "command": "abapkitAdt.addFavoritePackage", "title": "Add a Package...", "icon": "$(star-add)" },
+      { "command": "abapkitAdt.removeFavoritePackage", "title": "Remove from Favorites", "icon": "$(star-delete)" },
+      { "command": "abapkitAdt.addLocalUser", "title": "Add Local Objects of User...", "icon": "$(person-add)" },
+      { "command": "abapkitAdt.removeLocalUser", "title": "Remove User", "icon": "$(trash)" },
+      { "command": "abapkitAdt.addFavoriteObject", "title": "Add to Favorite Objects", "icon": "$(bookmark)" },
+      { "command": "abapkitAdt.removeFavoriteObject", "title": "Remove from Favorite Objects", "icon": "$(bookmark)" },
+      { "command": "abapkitAdt.newClass", "title": "ABAP Class", "icon": "$(symbol-class)" },
+      { "command": "abapkitAdt.newInterface", "title": "ABAP Interface", "icon": "$(symbol-interface)" },
+      { "command": "abapkitAdt.newProgram", "title": "ABAP Program", "icon": "$(file-code)" },
+      { "command": "abapkitAdt.newInclude", "title": "ABAP Include", "icon": "$(file-text)" },
+      { "command": "abapkitAdt.newCds", "title": "Data Definition (CDS)", "icon": "$(database)" },
+      { "command": "abapkitAdt.newBdef", "title": "Behavior Definition", "icon": "$(symbol-event)" },
+      { "command": "abapkitAdt.newDdlx", "title": "Metadata Extension", "icon": "$(symbol-property)" },
+      { "command": "abapkitAdt.newDcl", "title": "Access Control (DCL)", "icon": "$(shield)" },
+      { "command": "abapkitAdt.newSrvd", "title": "Service Definition", "icon": "$(globe)" },
+      { "command": "abapkitAdt.newSrvb", "title": "Service Binding", "icon": "$(link)" },
+      { "command": "abapkitAdt.newTable", "title": "Database Table", "icon": "$(database)" },
+      { "command": "abapkitAdt.newStructure", "title": "Structure", "icon": "$(symbol-struct)" },
+      { "command": "abapkitAdt.newDataElement", "title": "Data Element", "icon": "$(symbol-field)" },
+      { "command": "abapkitAdt.newDomain", "title": "Domain", "icon": "$(symbol-enum)" },
+      { "command": "abapkitAdt.newMessageClass", "title": "Message Class", "icon": "$(mail)" },
+      { "command": "abapkitAdt.generateArtifacts", "title": "Generate ABAP Repository Objects...", "icon": "$(wand)" },
+      { "command": "abapkitAdt.runClass", "title": "Run as ABAP Application (Console)", "icon": "$(play)" },
+      { "command": "abapkitAdt.switchClassInclude", "title": "Switch Class Include (Local / Test / Macros)", "icon": "$(split-horizontal)" },
+      { "command": "abapkitAdt.dataPreview", "title": "Open Data Preview", "icon": "$(table)" },
+      { "command": "abapkitAdt.showDumps", "title": "Show ST22 Short Dumps", "icon": "$(warning)" },
+      { "command": "abapkitAdt.abapHelp", "title": "ABAP Language Help (F1)", "icon": "$(question)" },
+      { "command": "abapkitAdt.setBreakpoint", "title": "Toggle / Set Breakpoint", "icon": "$(debug-breakpoint)" },
+      { "command": "abapkitAdt.listBreakpoints", "title": "List Breakpoints", "icon": "$(debug-all)" },
+      { "command": "abapkitAdt.getCallStack", "title": "Get Debugger Call Stack", "icon": "$(debug-stackframe)" },
+      { "command": "abapkitAdt.activateAll", "title": "Activate All Inactive Objects", "icon": "$(zap)" },
+      { "command": "abapkitAdt.compareActive", "title": "Compare Active vs. Current", "icon": "$(diff)" },
+      { "command": "abapkitAdt.revisions", "title": "Show Revision History", "icon": "$(history)" },
+      { "command": "abapkitAdt.showDependencies", "title": "Relation Explorer / Dependencies", "icon": "$(type-hierarchy)" },
+      { "command": "abapkitAdt.openObject", "title": "Open", "icon": "$(go-to-file)" },
+      { "command": "abapkitAdt.openServiceBindingEditor", "title": "Open Service Binding Editor", "icon": "$(link)" },
+      { "command": "abapkitAdt.checkSyntax", "title": "Check Syntax", "icon": "$(check)" },
+      { "command": "abapkitAdt.activate", "title": "Activate", "icon": "$(zap)" },
+      { "command": "abapkitAdt.runAtc", "title": "Run ATC Check", "icon": "$(checklist)" },
+      { "command": "abapkitAdt.runUnitTests", "title": "Run ABAP Unit Tests", "icon": "$(beaker)" },
+      { "command": "abapkitAdt.whereUsed", "title": "Where-Used List", "icon": "$(references)" },
+      { "command": "abapkitAdt.publishSrvb", "title": "Publish Service Binding", "icon": "$(cloud-upload)" },
+      { "command": "abapkitAdt.unpublishSrvb", "title": "Unpublish Service Binding", "icon": "$(cloud-download)" },
+      { "command": "abapkitAdt.testSrvb", "title": "Test OData Service", "icon": "$(play)" },
+      { "command": "abapkitAdt.deleteObject", "title": "Delete", "icon": "$(trash)" },
+      { "command": "abapkitAdt.sendToAi", "title": "Ask ABAPKIT AI", "icon": "$(sparkle)" },
+      { "command": "abapkitAdt.otherAbapObject", "title": "Other ABAP Repository Object...", "icon": "$(new-file)" },
+      { "command": "abapkitAdt.newPackage", "title": "ABAP Package", "icon": "$(folder-library)" },
+      { "command": "abapkitAdt.showPackageInfo", "title": "Display Package Info", "icon": "$(info)" },
+      { "command": "abapkitAdt.showProperties", "title": "Properties / Attributes", "icon": "$(info)" },
+      { "command": "abapkitAdt.addThisFavoritePackage", "title": "Add to Favorite Packages", "icon": "$(star-add)" },
+      { "command": "abapkitAdt.createTransport", "title": "New Transport Request...", "icon": "$(add)" },
+      { "command": "abapkitAdt.releaseTransport", "title": "Release Transport", "icon": "$(rocket)" },
+      { "command": "abapkitAdt.deleteTransport", "title": "Delete Transport", "icon": "$(trash)" },
+      { "command": "abapkitAdt.copyTransportNumber", "title": "Copy Request Number", "icon": "$(copy)" },
+      { "command": "abapkitAdt.clearDefaultTransport", "title": "Clear Default Transport", "icon": "$(circle-slash)" },
+      { "command": "abapkitAdt.setDefaultTransport", "title": "Set as Default Transport", "icon": "$(check)" },
+      { "command": "abapkitAdt.clearProblems", "title": "Clear Problems", "icon": "$(clear-all)" }
+    ],
+    "keybindings": [
+      { "command": "abapkitAdt.searchObject", "key": "ctrl+alt+o", "mac": "cmd+alt+o" },
+      { "command": "abapkitAdt.otherAbapObject", "key": "ctrl+shift+alt+n", "mac": "cmd+shift+alt+n" },
+      { "command": "abapkitAdt.checkSyntax", "key": "ctrl+alt+f2", "when": "editorTextFocus && resourceScheme == 'abapkit-adt'" },
+      { "command": "abapkitAdt.activate", "key": "ctrl+alt+f3", "when": "editorTextFocus && resourceScheme == 'abapkit-adt'" },
+      { "command": "abapkitAdt.abapHelp", "key": "ctrl+alt+f1", "when": "editorTextFocus && resourceScheme == 'abapkit-adt'" },
+      { "command": "abapkitAdt.dataPreview", "key": "ctrl+alt+f8", "when": "editorTextFocus && resourceScheme == 'abapkit-adt'" },
+      { "command": "abapkitAdt.runClass", "key": "ctrl+alt+f9", "when": "editorTextFocus && resourceScheme == 'abapkit-adt'" },
+      { "command": "abapkitAdt.runUnitTests", "key": "ctrl+alt+u", "when": "editorTextFocus && resourceScheme == 'abapkit-adt'" },
+      { "command": "abapkitAdt.setBreakpoint", "key": "ctrl+alt+b", "when": "editorTextFocus && resourceScheme == 'abapkit-adt'" }
+    ],
+    "submenus": [
+      { "id": "abapkitAdt.newMenu", "label": "New" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "abapkitAdt.newAbapProject", "when": "view == abapkitAdt.explorer", "group": "navigation@1" },
+        { "command": "abapkitAdt.newAbapCloudProject", "when": "view == abapkitAdt.explorer", "group": "navigation@2" },
+        { "command": "abapkitAdt.searchObject", "when": "view == abapkitAdt.explorer", "group": "navigation@3" },
+        { "command": "abapkitAdt.refresh", "when": "view == abapkitAdt.explorer", "group": "navigation@4" },
+        { "command": "abapkitAdt.createTransport", "when": "view == abapkitAdt.transports", "group": "navigation@1" },
+        { "command": "abapkitAdt.refresh", "when": "view == abapkitAdt.transports", "group": "navigation@2" },
+        { "command": "abapkitAdt.activateAll", "when": "view == abapkitAdt.inactive", "group": "navigation@1" },
+        { "command": "abapkitAdt.refresh", "when": "view == abapkitAdt.inactive", "group": "navigation@2" },
+        { "command": "abapkitAdt.clearProblems", "when": "view == abapkitAdt.problems", "group": "navigation@1" }
+      ],
+      "view/item/context": [
+        { "command": "abapkitAdt.logonProject", "when": "view == abapkitAdt.explorer && viewItem == projectDisconnected", "group": "1_conn@1" },
+        { "command": "abapkitAdt.logoffProject", "when": "view == abapkitAdt.explorer && viewItem == projectConnected", "group": "1_conn@1" },
+        { "command": "abapkitAdt.editProject", "when": "view == abapkitAdt.explorer && viewItem =~ /^project/", "group": "1_conn@2" },
+        { "command": "abapkitAdt.removeProject", "when": "view == abapkitAdt.explorer && viewItem =~ /^project/", "group": "9_danger@1" },
+        { "command": "abapkitAdt.addLocalUser", "when": "view == abapkitAdt.explorer && (viewItem == localObjectsRoot || viewItem == projectConnected)", "group": "2_user@1" },
+        { "command": "abapkitAdt.removeLocalUser", "when": "view == abapkitAdt.explorer && viewItem == localUser", "group": "2_user@1" },
+        { "command": "abapkitAdt.addFavoritePackage", "when": "view == abapkitAdt.explorer && (viewItem == projectConnected || viewItem == favoritesRoot)", "group": "2_pkg@1" },
+        { "command": "abapkitAdt.newPackage", "when": "view == abapkitAdt.explorer && (viewItem == projectConnected || viewItem == systemLibrary || viewItem == package || viewItem == packageFav || viewItem == favoritesRoot)", "group": "2_pkg@2" },
+        { "command": "abapkitAdt.addThisFavoritePackage", "when": "view == abapkitAdt.explorer && viewItem == package", "group": "4_pkg@1" },
+        { "command": "abapkitAdt.showPackageInfo", "when": "view == abapkitAdt.explorer && (viewItem == package || viewItem == packageFav)", "group": "4_pkg@2" },
+        { "command": "abapkitAdt.showProperties", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "4_nav@6" },
+        { "command": "abapkitAdt.searchObject", "when": "view == abapkitAdt.explorer && (viewItem == projectConnected || viewItem == systemLibrary)", "group": "3_nav@1" },
+        { "submenu": "abapkitAdt.newMenu", "when": "view == abapkitAdt.explorer && viewItem =~ /^(localUser|package|packageFav|category|folder)/", "group": "1_new@1" },
+        { "command": "abapkitAdt.generateArtifacts", "when": "view == abapkitAdt.explorer && (viewItem =~ /^(localUser|package|packageFav|folder)/ || viewItem =~ /^(obj|favObj)_(TABL|DDLS|BDEF|SRVB)$/)", "group": "1_new@2" },
+        { "command": "abapkitAdt.runClass", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_CLAS$/", "group": "2_open@2" },
+        { "command": "abapkitAdt.removeFavoritePackage", "when": "view == abapkitAdt.explorer && viewItem == packageFav", "group": "4_pkg@1" },
+        { "command": "abapkitAdt.addFavoriteObject", "when": "view == abapkitAdt.explorer && viewItem =~ /^obj_/", "group": "4_fav@1" },
+        { "command": "abapkitAdt.removeFavoriteObject", "when": "view == abapkitAdt.explorer && viewItem =~ /^favObj_/", "group": "4_fav@1" },
+        { "command": "abapkitAdt.newBdef", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_DDLS$/", "group": "1_new@1" },
+        { "command": "abapkitAdt.newDdlx", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_DDLS$/", "group": "1_new@2" },
+        { "command": "abapkitAdt.newDcl", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_DDLS$/", "group": "1_new@3" },
+        { "command": "abapkitAdt.newSrvd", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_DDLS$/", "group": "1_new@4" },
+        { "command": "abapkitAdt.newSrvb", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_SRVD$/", "group": "1_new@1" },
+        { "command": "abapkitAdt.openObject", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "2_open@1" },
+        { "command": "abapkitAdt.checkSyntax", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "3_check@1" },
+        { "command": "abapkitAdt.activate", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "3_check@2" },
+        { "command": "abapkitAdt.runAtc", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "3_check@3" },
+        { "command": "abapkitAdt.runUnitTests", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_(CLAS|PROG)$/", "group": "3_check@4" },
+        { "command": "abapkitAdt.whereUsed", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "4_nav@1" },
+        { "command": "abapkitAdt.showDependencies", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "4_nav@2" },
+        { "command": "abapkitAdt.compareActive", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "4_nav@3" },
+        { "command": "abapkitAdt.revisions", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "4_nav@4" },
+        { "command": "abapkitAdt.dataPreview", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_(TABL|DDLS)$/", "group": "4_nav@5" },
+        { "command": "abapkitAdt.showDumps", "when": "view == abapkitAdt.explorer && viewItem == projectConnected", "group": "4_nav@1" },
+        { "command": "abapkitAdt.publishSrvb", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_SRVB$/", "group": "5_srvb@1" },
+        { "command": "abapkitAdt.unpublishSrvb", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_SRVB$/", "group": "5_srvb@2" },
+        { "command": "abapkitAdt.testSrvb", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_SRVB$/", "group": "5_srvb@3" },
+        { "command": "abapkitAdt.sendToAi", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "6_ai@1" },
+        { "command": "abapkitAdt.deleteObject", "when": "view == abapkitAdt.explorer && viewItem =~ /^(obj|favObj)_/", "group": "9_danger@1" },
+        { "command": "abapkitAdt.refresh", "when": "view == abapkitAdt.explorer && viewItem =~ /^(projectConnected|localObjectsRoot|localUser|favoritesRoot|systemLibrary|package|packageFav|category|folder)/", "group": "9_refresh@1" },
+        { "command": "abapkitAdt.setDefaultTransport", "when": "view == abapkitAdt.transports && viewItem == transport", "group": "1_tr@1" },
+        { "command": "abapkitAdt.clearDefaultTransport", "when": "view == abapkitAdt.transports && viewItem == transport", "group": "1_tr@2" },
+        { "command": "abapkitAdt.copyTransportNumber", "when": "view == abapkitAdt.transports && viewItem == transport", "group": "1_tr@3" },
+        { "command": "abapkitAdt.releaseTransport", "when": "view == abapkitAdt.transports && viewItem == transport", "group": "2_tr@1" },
+        { "command": "abapkitAdt.deleteTransport", "when": "view == abapkitAdt.transports && viewItem == transport", "group": "9_danger@1" },
+        { "command": "abapkitAdt.activateAll", "when": "view == abapkitAdt.inactive && viewItem == inactiveObj", "group": "1_inact@1" }
+      ],
+      "abapkitAdt.newMenu": [
+        { "command": "abapkitAdt.newPackage", "group": "0_pkg@1" },
+        { "command": "abapkitAdt.newClass", "group": "1_src@1" },
+        { "command": "abapkitAdt.newInterface", "group": "1_src@2" },
+        { "command": "abapkitAdt.newProgram", "group": "1_src@3" },
+        { "command": "abapkitAdt.newInclude", "group": "1_src@4" },
+        { "command": "abapkitAdt.newCds", "group": "2_cds@1" },
+        { "command": "abapkitAdt.newBdef", "group": "2_cds@2" },
+        { "command": "abapkitAdt.newDdlx", "group": "2_cds@3" },
+        { "command": "abapkitAdt.newDcl", "group": "2_cds@4" },
+        { "command": "abapkitAdt.newSrvd", "group": "3_rap@1" },
+        { "command": "abapkitAdt.newSrvb", "group": "3_rap@2" },
+        { "command": "abapkitAdt.newTable", "group": "4_ddic@1" },
+        { "command": "abapkitAdt.newStructure", "group": "4_ddic@2" },
+        { "command": "abapkitAdt.newDataElement", "group": "4_ddic@3" },
+        { "command": "abapkitAdt.newDomain", "group": "4_ddic@4" },
+        { "command": "abapkitAdt.newMessageClass", "group": "4_ddic@5" },
+        { "command": "abapkitAdt.otherAbapObject", "group": "9_other@1" }
+      ],
+      "editor/context": [
+        { "command": "abapkitAdt.checkSyntax", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@1" },
+        { "command": "abapkitAdt.activate", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@2" },
+        { "command": "abapkitAdt.runAtc", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@3" },
+        { "command": "abapkitAdt.runUnitTests", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@4" },
+        { "command": "abapkitAdt.runClass", "when": "resourceScheme == 'abapkit-adt' && resourcePath =~ /\\/CLAS\\//", "group": "abapkitAdt@5" },
+        { "command": "abapkitAdt.switchClassInclude", "when": "resourceScheme == 'abapkit-adt' && resourcePath =~ /\\/CLAS\\//", "group": "abapkitAdt@6" },
+        { "command": "abapkitAdt.whereUsed", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@7" },
+        { "command": "abapkitAdt.compareActive", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@8" },
+        { "command": "abapkitAdt.setBreakpoint", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@9" },
+        { "command": "abapkitAdt.abapHelp", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@10" },
+        { "command": "abapkitAdt.showProperties", "when": "resourceScheme == 'abapkit-adt'", "group": "abapkitAdt@11" }
+      ],
+      "commandPalette": [
+        { "command": "abapkitAdt.logonProject", "when": "false" },
+        { "command": "abapkitAdt.logoffProject", "when": "false" },
+        { "command": "abapkitAdt.editProject", "when": "false" },
+        { "command": "abapkitAdt.removeProject", "when": "false" },
+        { "command": "abapkitAdt.removeLocalUser", "when": "false" },
+        { "command": "abapkitAdt.removeFavoritePackage", "when": "false" },
+        { "command": "abapkitAdt.addThisFavoritePackage", "when": "false" },
+        { "command": "abapkitAdt.removeFavoriteObject", "when": "false" },
+        { "command": "abapkitAdt.setDefaultTransport", "when": "false" },
+        { "command": "abapkitAdt.clearDefaultTransport", "when": "false" },
+        { "command": "abapkitAdt.copyTransportNumber", "when": "false" },
+        { "command": "abapkitAdt.releaseTransport", "when": "false" },
+        { "command": "abapkitAdt.deleteTransport", "when": "false" }
+      ],
+      "editor/title": [
+        { "command": "abapkitAdt.switchClassInclude", "when": "resourceScheme == 'abapkit-adt' && resourcePath =~ /\\/CLAS\\//", "group": "navigation@0" },
+        { "command": "abapkitAdt.checkSyntax", "when": "resourceScheme == 'abapkit-adt'", "group": "navigation@1" },
+        { "command": "abapkitAdt.activate", "when": "resourceScheme == 'abapkit-adt'", "group": "navigation@2" }
+      ]
+    },
+    "configuration": {
+      "title": "ABAPKIT ADT",
+      "properties": {
+        "abapkitAdt.mcpServerPath": {
+          "type": "string",
+          "default": "C:\\Development\\abapkit-mcp\\dist\\src\\index.js",
+          "description": "Path to ABAPKIT MCP server entry point (dist/src/index.js)."
+        },
+        "abapkitAdt.nodePath": {
+          "type": "string",
+          "default": "node",
+          "description": "Node.js executable path."
+        },
+        "abapkitAdt.projects": {
+          "type": "array",
+          "default": [],
+          "description": "Saved ABAP & ABAP Cloud project connections (passwords stored in VS Code SecretStorage)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/unit.test.js",
+    "watch": "tsc -watch -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "ABAPKIT ABAP/CDS/RAP",
+  "scopeName": "source.abapkit.abap",
+  "patterns": [
+    { "include": "#strings" },
+    { "include": "#comments" },
+    { "include": "#annotations" },
+    { "include": "#pragmas" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#operators" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.abap", "match": "//.*$" },
+        { "name": "comment.line.quote.abap", "match": "\".*$" },
+        { "name": "comment.line.star.abap", "match": "^\\*.*$" },
+        { "name": "comment.block.abap", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.single.abap", "begin": "'", "end": "'", "patterns": [{ "name": "constant.character.escape.abap", "match": "''" }] },
+        { "name": "string.quoted.backtick.abap", "begin": "`", "end": "`" },
+        { "name": "string.template.abap", "begin": "\\|", "end": "\\|" }
+      ]
+    },
+    "annotations": {
+      "patterns": [
+        { "name": "entity.name.tag.annotation.abap", "match": "@[A-Za-z_][A-Za-z0-9_.]*" }
+      ]
+    },
+    "pragmas": {
+      "patterns": [
+        { "name": "constant.language.pragma.abap", "match": "##[A-Za-z0-9_]+" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.abap",
+          "match": "(?i)\\b(CLASS|ENDCLASS|INTERFACE|ENDINTERFACE|INTERFACES|ALIASES|METHOD|ENDMETHOD|IMPLEMENTATION|DEFINITION|PUBLIC|PRIVATE|PROTECTED|FINAL|ABSTRACT|CREATE|INHERITING|FROM|SECTION|METHODS|CLASS-METHODS|EVENTS|CLASS-EVENTS|DATA|CLASS-DATA|TYPES|CONSTANTS|STATICS|FIELD-SYMBOLS|ASSIGN|ASSIGNING|UNASSIGN|SELECT|WHERE|INTO|TABLE|APPENDING|CORRESPONDING|FIELDS|INNER|LEFT|RIGHT|OUTER|JOIN|ON|ORDER|BY|GROUP|HAVING|UP|TO|ROWS|SINGLE|DISTINCT|FOR|ALL|ENTRIES|IN|IF|ELSE|ELSEIF|ENDIF|CASE|WHEN|OTHERS|ENDCASE|LOOP|AT|ENDLOOP|DO|ENDDO|WHILE|ENDWHILE|TRY|CATCH|CLEANUP|ENDTRY|RAISE|EXCEPTION|RESUMABLE|VALUE|NEW|CONV|CAST|COND|SWITCH|LET|REF|FILTER|REDUCE|EXACT|CORRESPONDING|RETURN|CHECK|EXIT|CONTINUE|CLEAR|REFRESH|FREE|APPEND|INSERT|MODIFY|UPDATE|DELETE|READ|SORT|ASCENDING|DESCENDING|REPORT|PROGRAM|INCLUDE|START-OF-SELECTION|END-OF-SELECTION|INITIALIZATION|AT\\s+SELECTION-SCREEN|TABLES|PARAMETERS|SELECT-OPTIONS|PERFORM|FORM|ENDFORM|FUNCTION|ENDFUNCTION|CALL|IMPORTING|EXPORTING|CHANGING|RETURNING|RECEIVING|RAISING|EXCEPTIONS|OPTIONAL|DEFAULT|WITH|UNIQUE|NON-UNIQUE|EMPTY|KEY|AND|OR|NOT|EQ|NE|LT|LE|GT|GE|IS|INITIAL|BOUND|ASSIGNED|BETWEEN|LIKE|ESCAPE|WRITE|MESSAGE|ASSERT|COMMIT|ROLLBACK|WORK|WAIT|GET|SET|DEFINE|ROOT|VIEW|ENTITY|PROJECTION|CUSTOM|TABLE\\s+FUNCTION|HIERARCHY|PROVIDER|CONTRACT|TRANSACTIONAL_QUERY|ANALYTICAL_QUERY|BEHAVIOR|MANAGED|UNMANAGED|STRICT|DRAFT|ETAG|MASTER|DEPENDENT|LOCK|AUTHORIZATION|INSTANCE|GLOBAL|PRECHECK|USE|ACTION|INTERNAL|DETERMINATION|VALIDATION|DETERMINE|SIDE|EFFECTS|MAPPING|PERSISTENT|FIELD|READONLY|MANDATORY|FEATURES|NUMBERING|EARLY|LATE|SAVE|ADDITIONAL|UNMANAGED|ANNOTATE|GRANT|ROLE|INHERITING|CONDITIONS|ASPECT|PFCG_AUTH|SERVICE|EXPOSE|AS|ASSOCIATION|COMPOSITION|PARENT|CARDINALITY|EXTEND|EXTENSIBLE|METADATA|LAYER|CORE|CUSTOMER|PARTNER|IMPLEMENTED|RETURNS|START|SIBLINGS|RESULT|ENTITIES|OF|LOCAL|MODE|IN\\s+UPDATE\\s+TASK|MAPPED|FAILED|REPORTED|RESPONSE|REQUEST|KEYS|LINK)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.abap",
+          "match": "(?i)\\b(TYPE|LIKE|STRING|XSTRING|INT8|DECFLOAT16|DECFLOAT34|ABAP_BOOL|ABAP_TRUE|ABAP_FALSE|SY-SUBRC|SY-TABIX|SY-UNAME|SY-DATUM|SY-UZEIT|SY-MANDT|STANDARD|SORTED|HASHED|INDEX|LINE|ABAP\\.[A-Z0-9_]+)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.abap", "match": "(=>|->|~|<>|<=|>=|\\+=|-=|&&|=|<|>|\\+|-|\\*|/)" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.abap", "match": "\\b\\d+(\\.\\d+)?\\b" }
+      ]
+    }
+  }
+}
