@@ -52,16 +52,16 @@ describe("ABAPKIT ADT VS Code core", () => {
 
   it("parses TADIR JSON and pipe rows for Local Objects by user", () => {
     const jsonRows = JSON.stringify([
-      { OBJECT: "CLAS", OBJ_NAME: "ZCL_AK_TEST", DEVCLASS: "$TMP", AUTHOR: "S4ABAP82" },
-      { OBJECT: "DDLS", OBJ_NAME: "ZC_AK_SALESORDER", DEVCLASS: "$TMP", AUTHOR: "S4ABAP82" },
+      { OBJECT: "CLAS", OBJ_NAME: "ZCL_AK_TEST", DEVCLASS: "$TMP", AUTHOR: "DEVUSER" },
+      { OBJECT: "DDLS", OBJ_NAME: "ZC_AK_SALESORDER", DEVCLASS: "$TMP", AUTHOR: "DEVUSER" },
     ]);
-    const items = parseTadirRows(jsonRows, "$TMP", "S4ABAP82");
+    const items = parseTadirRows(jsonRows, "$TMP", "DEVUSER");
     assert.equal(items.length, 2);
-    assert.equal(items[0].owner, "S4ABAP82");
+    assert.equal(items[0].owner, "DEVUSER");
     assert.equal(items[1].kind, "DDLS");
 
-    const pipeRows = "OBJECT | OBJ_NAME | DEVCLASS | AUTHOR\nPROG | Z_AK_ALV | $TMP | S4ABAP82";
-    const piped = parseTadirRows(pipeRows, "$TMP", "S4ABAP82");
+    const pipeRows = "OBJECT | OBJ_NAME | DEVCLASS | AUTHOR\nPROG | Z_AK_ALV | $TMP | DEVUSER";
+    const piped = parseTadirRows(pipeRows, "$TMP", "DEVUSER");
     assert.equal(piped.length, 1);
     assert.equal(piped[0].name, "Z_AK_ALV");
   });
@@ -91,11 +91,11 @@ describe("ABAPKIT ADT VS Code core", () => {
   });
 
   it("supports multiple systems and clients with unique project IDs", () => {
-    const id100 = deriveProjectId("https://s4hanaabap.fortun8tech.com:44300", "100", "s4abap82");
-    const id200 = deriveProjectId("https://s4hanaabap.fortun8tech.com:44300", "200", "s4abap82");
+    const id100 = deriveProjectId("https://s4hana.example.com:44300", "100", "devuser");
+    const id200 = deriveProjectId("https://s4hana.example.com:44300", "200", "devuser");
     assert.notEqual(id100, id200);
-    assert.equal(deriveProjectName("s4hanaabap.fortun8tech.com", "100", "S4ABAP82"), "S4HANAABAP_100_s4abap82_en");
-    assert.equal(normalizeSapUrl("s4hanaabap.fortun8tech.com", "00"), "https://s4hanaabap.fortun8tech.com:44300");
+    assert.equal(deriveProjectName("s4hana.example.com", "100", "DEVUSER"), "S4HANA_100_devuser_en");
+    assert.equal(normalizeSapUrl("s4hana.example.com", "00"), "https://s4hana.example.com:44300");
     assert.equal(normalizeSapUrl("https://my.host:44301/"), "https://my.host:44301");
   });
 
@@ -118,7 +118,7 @@ describe("ABAPKIT ADT VS Code core", () => {
 
   it("builds byte-for-byte Eclipse ADT OData V4 feap preview URLs with 7 ##-separated fields", () => {
     const url = buildFeapPreviewUrl({
-      sapUrl: "https://s4hanaabap.fortun8tech.com:44300",
+      sapUrl: "https://s4hana.example.com:44300",
       client: "100",
       serviceUrl: "/sap/opu/odata4/sap/zui_ak_so_rpt_o4/srvd/sap/zui_ak_so_rpt_srv/0001/",
       entitySet: "SalesOrders",
@@ -136,7 +136,7 @@ describe("ABAPKIT ADT VS Code core", () => {
     );
 
     const noNavUrl = buildFeapPreviewUrl({
-      sapUrl: "https://s4hanaabap.fortun8tech.com:44300",
+      sapUrl: "https://s4hana.example.com:44300",
       client: "100",
       serviceUrl: "/sap/opu/odata4/sap/zapi_ewm_i_productgroup/srvd/sap/zapi_ewm_i_productgroup/0001/",
       entitySet: "ProductGroup",

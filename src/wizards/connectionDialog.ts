@@ -148,7 +148,7 @@ ${cspMeta(nonce)}
     <label for="sapSysnr">Instance / SysNr</label>
     <input id="sapSysnr" type="text" value="${esc(d.sapSysnr)}" />
     <label for="sapUser">User</label>
-    <input id="sapUser" type="text" value="${esc(d.sapUser)}" placeholder="e.g. S4ABAP82" />
+    <input id="sapUser" type="text" value="${esc(d.sapUser)}" placeholder="e.g. DEVUSER" />
     <label for="sapPassword">Password</label>
     <input id="sapPassword" type="password" placeholder="${d.hasPassword ? "(saved — leave blank to keep)" : "Enter password"}" />
     <label for="name">Project Name</label>

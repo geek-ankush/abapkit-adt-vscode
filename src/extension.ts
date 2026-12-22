@@ -203,7 +203,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand("abapkitAdt.addLocalUser", async (node?: AdtTreeNode) => {
       const id = resolveProjectId(node);
       if (!id) return;
-      const user = (await vscode.window.showInputBox({ prompt: "Add Local Objects ($TMP) of User", placeHolder: "e.g. S4ABAP82" }))?.trim().toUpperCase();
+      const user = (await vscode.window.showInputBox({ prompt: "Add Local Objects ($TMP) of User", placeHolder: "e.g. DEVUSER" }))?.trim().toUpperCase();
       if (!user) return;
       await pm.updateProject(id, (p) => ({
         ...p,
